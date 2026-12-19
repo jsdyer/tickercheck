@@ -1,40 +1,56 @@
-<!doctype html>
-<html lang="en-CA" data-theme="forest">
+<!DOCTYPE html>
+<html lang="en-CA" data-theme="ink">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="referrer" content="no-referrer">
+<title>Compare stock tickers by exchange and FIGI · CoolCode</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg">
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<a href="#main" class="skip">Skip to comparison</a>
+<div class="wrap">
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><nav><a href="#guide">Reading the IDs</a><a href="{{SOURCE_URL}}">Source code</a></nav></header>
+<main id="main">
+<div class="brand"><svg viewBox="0 0 42 42" width="46" height="46" aria-hidden="true"><path d="M3 4H16V14H3ZM3 28H16V38H3ZM26 16H39V26H26Z M16 9L26 21 16 33" fill="none" stroke="currentColor" stroke-width="3"/></svg><h1>{{TITLE}}</h1></div>
+<p class="intro">Does the same stock symbol identify the same share in two markets?</p>
+{{COMMITMENTS}}
+<section class="options" aria-label="Lookup">
+<form autocomplete="off">
+<label>Symbol<input id="ticker" name="ticker" required maxlength="20" autocapitalize="characters" spellcheck="false" placeholder="RY"></label>
+<label>Exchange code <small>optional</small><input id="exchange" name="exchange" maxlength="10" list="codes" placeholder="Any"></label>
+<datalist id="codes"><option value="CN">Canadian composite</option><option value="CT">Toronto</option><option value="US">US composite</option><option value="UN">New York</option><option value="LN">London</option></datalist>
+<label>Currency <small>optional</small><input id="currency" name="currency" maxlength="3" list="ccy" placeholder="Any"></label>
+<datalist id="ccy"><option>CAD</option><option>USD</option><option>GBP</option><option>EUR</option></datalist>
+<button id="search">Look up with OpenFIGI</button>
+</form>
+<p class="hint">Lookup sends only these public search fields through CoolCode’s Worker to OpenFIGI. Use OpenFIGI exchange codes. Leave both filters blank to see more candidates.</p>
+<div id="presets" aria-label="Saved examples"><strong>Try an example</strong></div>
+<p role="status" id="notice"></p>
+</section>
+<noscript>Enable JavaScript for the comparison or use <a href="https://www.openfigi.com/search">OpenFIGI search</a>.</noscript>
+<section id="result" aria-label="Comparison results">
+<div class="caption"><span id="edition"></span><a id="link" href="#example=RY">Link to this example</a></div>
+<div id="comparison">
+<div class="choice"><label>Record A<select id="left"></select></label><label>Record B<select id="right"></select></label></div>
+<p id="conclusion" role="status"></p>
+<div class="pair" id="company"></div><div id="levels"></div>
+</div>
+<p id="limits"></p><p id="empty" hidden>No matching records. Clear the filters or check the ticker. Unlisted equities are excluded by default.</p>
+</section>
+<section class="notes" id="guide">
+<h2>How to read the identifiers</h2>
+<p>OpenFIGI assigns Financial Instrument Global Identifiers (FIGIs). The instrument FIGI identifies the individual record. A composite groups related exchange records within a market. A share-class FIGI can connect records across countries. A missing ID leaves that comparison open.</p>
+<p>Select IBM to compare a Canadian depositary receipt with the underlying company’s US stock. Then try BCE to see two different companies using the same symbol. A matching code alone says nothing about price, liquidity or whether two holdings are interchangeable.</p>
+<p>Saved examples show a selection of dated OpenFIGI v3 ticker mappings. Currency appears only as a query filter. Open a FIGI for the provider record. This tool does not provide quotes, recommendations or trade instructions.</p>
+<div class="links"><a href="https://www.openfigi.com/api/documentation">API and mapping fields</a><a href="https://www.openfigi.com/docs/terms-of-service">OpenFIGI terms</a><a href="https://coolcode.ca/marketshadows/">Canadian short positions</a></div>
+</section>
+<!-- common-use-links -->
+</main>
+<footer>By Jeffrey Dyer · {{ISSUE_LINK}}</footer>
+</div>
+</body></html>

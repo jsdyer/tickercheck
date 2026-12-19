@@ -1,16 +1,27 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "tickercheck",
+  "title": "Ticker Check",
+  "description": "Compare Canadian and US ticker symbols by market and share class. Look up a symbol with OpenFIGI and see which identifiers change across listings.",
+  "category": "money",
+  "tags": [
+    "stocks",
+    "FIGI",
+    "OpenFIGI",
+    "tickers",
+    "share class",
+    "symbols",
+    "exchange",
+    "Canadian equities",
+    "cross-listed",
+    "CDR"
+  ],
+  "icon": "chart-candlestick",
+  "url": "/tickercheck/",
+  "source": "https://github.com/jsdyer/tickercheck",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "mixed",
+    "detail": "Selected dated OpenFIGI records and on-demand identifier lookups."
   }
 }
