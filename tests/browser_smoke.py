@@ -55,6 +55,7 @@ def check(page,base,width):
     expect(page.locator('#company')).to_contain_text('<img src=x>')
     assert page.locator('img').count()==0 and seen==['ticker=TEST&exchange=ABC&currency=CAD']
     expect(page.locator('#right')).to_be_disabled()
+    expect(page.locator('#edition')).to_contain_text('1 result ·')
     page.fill('#ticker','ERROR')
     page.click('#search')
     expect(page.locator('#notice')).to_contain_text('rejected')

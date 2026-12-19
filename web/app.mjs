@@ -109,7 +109,7 @@ document.querySelector("form").onsubmit=async e=>{
     if(!response.ok)throw new Error(body?.error?.code||"upstream");
     const {results,fetchedAt,truncated}=validate(body);
     const title=Array.from(params.values()).join(" / ");
-    const source="OpenFIGI lookup · "+title+" · "+results.length+(truncated?"+":"")+" results · "+
+    const source="OpenFIGI lookup · "+title+" · "+results.length+(truncated?"+ results":results.length===1?" result":" results")+" · "+
       new Date(fetchedAt).toISOString().slice(0,16).replace("T"," ")+" UTC";
     history.replaceState(null,"",location.pathname+location.search);
     load(results,null,source,truncated?"Partial results. Narrow by exchange code or currency to see more targeted matches.":"");
