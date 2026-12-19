@@ -5,7 +5,7 @@ By Jeffrey Dyer
 [Compare ticker symbols and share classes](https://coolcode.ca/tickercheck/)
 
 <!-- coolcode:guide -->
-Compare the Canadian and US records for RY. They have different composite identifiers and the same share class. [Try IBM](https://coolcode.ca/tickercheck/#example=IBM) to see a Canadian depositary receipt and a US common share. [BCE](https://coolcode.ca/tickercheck/#example=BCE) shows two companies sharing a ticker. Select another pair or request a new symbol using OpenFIGI exchange and currency filters.
+Compare the Canadian and US records for RY. They have different composite identifiers and the same share class. Try IBM to see a Canadian depositary receipt and a US common share. BCE shows two companies sharing a ticker. Select another pair or request a new symbol using OpenFIGI exchange and currency filters.
 <!-- /coolcode:guide -->
 
 ## Evidence and scope
