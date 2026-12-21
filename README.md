@@ -12,6 +12,10 @@ Compare the Canadian and US records for RY. They have different composite identi
 
 The December 19, 2026 [OpenFIGI v3](https://www.openfigi.com/api/documentation) examples use exact TICKER mappings with the exchange and optional currency filters in scripts/examples.py. They show selected Canadian and US composites, Toronto venue records, and the London BCE result. The mapping response does not report the traded currency, so only explicit query filters are labelled. Each identifier links to its source record. Compare instrument, composite and share-class FIGIs separately. A missing identifier is unknown. Unlisted equities are excluded by the provider's default. Identifiers are public under [OpenFIGI terms](https://www.openfigi.com/docs/terms-of-service). Verify current records independently. No price or investment recommendation is supplied.
 
+## Compare with A
+
+The listing selected as A anchors the comparison. The rows below the identifiers show every other returned listing, grouped by whether the reported share-class FIGI matches A, differs or is missing on either side. Counts cover only the displayed data source, including any limits on a live response. Search those records by issuer, ticker, exchange, security type or FIGI. This local filter never makes a request. Choosing a row sets B and returns focus to the comparison. Changing A or loading another result resets the filters.
+
 ## Lookup and privacy
 
 The site opens with local examples. Live lookup sends the entered public ticker and optional exchange and currency to the CoolCode reference Worker at /figi and then to OpenFIGI. No shares held, account data or files are requested. The comparison runs in the browser with no local storage. Permalinks contain a preset ticker only. An error preserves the prior labelled result. A valid empty lookup clears it. Truncated responses are flagged. Keys stay in the Worker. The optional OPENFIGI_API_KEY increases rate limits. GitHub Pages does not need a credential.

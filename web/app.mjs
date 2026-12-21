@@ -1,5 +1,5 @@
 import {endpoint,presets,sample,timeoutMs} from "./config.mjs";
-import {compare,orderPair,query,validate} from "./model.mjs";
+import {alternatives,compare,orderPair,query,validate} from "./model.mjs";
 const $=id=>document.getElementById(id);
 const element=(name,text)=>{
   const node=document.createElement(name);
@@ -16,11 +16,66 @@ const messages={
   bad_request:"Check the symbol and OpenFIGI exchange or currency code.",
   invalid:"The lookup returned an unreadable result."
 };
+let subset="all";
+const classes=[...$("classes").querySelectorAll("button")];
+function resetFilter(){
+  subset="all";
+  $("narrow").value="";
+}
+function showAlternatives(){
+  $("browse").hidden=$("explorer").hidden=data.length<2;
+  if(data.length<2)return;
+  const primary=data[$("left").value];
+  const {counts,rows}=alternatives(data,primary,subset,$("narrow").value);
+  $("anchor").textContent=[primary.ticker,primary.exchCode,primary.name].filter(Boolean).join(" · ")||primary.figi;
+  for(const button of classes){
+    const name=button.dataset.class;
+    button.setAttribute("aria-pressed",String(name===subset));
+    button.querySelector("b").textContent=counts[name];
+    button.disabled=!counts[name];
+  }
+  $("match-report").textContent=rows.length ?
+    "Showing "+rows.length+" of "+counts.all+(counts.all===1?" other record":" other records") :
+    "No matches. Clear the text filter and choose All others.";
+  $("candidates").replaceChildren();
+  $("candidates").classList.toggle("long",rows.length>4);
+  for(const {record,index,relation} of rows){
+    const item=element("button","");
+    item.type="button";
+    item.dataset.match=relation;
+    const exchange=[record.ticker,record.exchCode].filter(Boolean).join(" · ")||"—";
+    const detail=element("span",record.name||"Name unavailable");
+    detail.append(element("small",[record.securityType,record.figi].filter(Boolean).join(" · ")));
+    const label={same:"Same class",different:"Different class",unknown:"Unknown class"}[relation];
+    const selected=String(index)===$("right").value;
+    item.setAttribute("aria-pressed",String(selected));
+    item.append(element("strong",exchange),detail,element("span",label),element("b",selected?"Selected B":"Set as B"));
+    item.onclick=()=>{
+      $("right").value=String(index);
+      draw();
+      $("conclusion").focus({preventScroll:true});
+      $("comparison").scrollIntoView({block:"start"});
+    };
+    $("candidates").append(item);
+  }
+}
+for(const button of classes)button.onclick=()=>{
+  subset=button.dataset.class;
+  showAlternatives();
+};
+$("narrow").oninput=showAlternatives;
+$("browse").onclick=()=>{
+  $("shelf-title").focus({preventScroll:true});
+  $("explorer").scrollIntoView({block:"start"});
+};
 function draw(){
+  showAlternatives();
   const rows=controls.map(c=>data[c.value]);
   const [a,b]=rows;
   if(!a)return;
   $("conclusion").textContent=compare(a,b);
+  $("conclusion").dataset.state=!b || !a.shareClassFIGI || !b.shareClassFIGI ?
+    "unknown" : a.shareClassFIGI===b.shareClassFIGI ? "same" : "different";
   $("company").replaceChildren();
   for(const r of rows) {
     const col=element("div","");
@@ -51,6 +106,7 @@ function draw(){
 }
 function load(rows,preset,caption,limit){
   data=rows;
+  resetFilter();
   $("edition").textContent=caption;
   $("link").hidden=!preset;
   $("comparison").hidden=!rows.length;
@@ -66,7 +122,8 @@ function load(rows,preset,caption,limit){
   }
   draw();
 }
-controls.forEach(c=>c.onchange=draw);
+$("left").onchange=()=>{resetFilter();draw()};
+$("right").onchange=draw;
 function example(preset){
   generation++;
   request?.abort();

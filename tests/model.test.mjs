@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {sample,presets} from "../web/config.mjs";
-import {compare,orderPair,query,validate} from "../web/model.mjs";
+import {alternatives,compare,orderPair,query,validate} from "../web/model.mjs";
 const response={results:sample.results,fetchedAt:sample.date+"T00:00:00Z",truncated:false};
 test("every saved record has a unique FIGI",()=>assert.equal(validate(response),response));
 test("query trims and normalizes ticker and omits blank filters",()=>{
@@ -40,4 +40,23 @@ test("invalid or incomplete responses are rejected",()=>{
  for(const broken of [null,{}, {fetchedAt:""}, {results:{}},{results:[null]},{results:[response.results[0],response.results[0]]},{results:[{figi:"abc"}]},{truncated:null}]){
    assert.throws(()=>validate(broken===null||!Object.keys(broken).length?broken:{...response,...broken}));
  }
+});
+
+test("compare other listings with A using only reported share classes",()=>{
+  const bce=sample.results.filter(r=>r.ticker==="BCE");
+  const base=bce[0];
+  assert.deepEqual(alternatives(bce,base).counts,{all:3,same:2,different:1,unknown:0});
+  const diff=alternatives(bce,base,"different"," beAcOn ");
+  assert.equal(diff.rows.length,1);
+  assert.equal(bce[diff.rows[0].index].exchCode,"LN");
+  assert.equal(alternatives(bce,base,"same","ln").rows.length,0);
+  assert.equal(alternatives(bce,base,"all","bbg000bcxns3").rows[0].record.exchCode,"US");
+});
+test("absent IDs never imply a match",()=>{
+  const [a,b]=sample.results;
+  const absent={figi:"BBG000000001"};
+  assert.deepEqual(alternatives([a,b,absent],absent).counts,{all:2,same:0,different:0,unknown:2});
+  assert.equal(alternatives([a,b,absent],a,"unknown").rows[0].record,absent);
+  assert.equal(alternatives([a],a).counts.all,0);
+  assert.deepEqual(alternatives([],undefined).rows,[]);
 });

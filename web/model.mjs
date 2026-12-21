@@ -42,3 +42,22 @@ export function orderPair(rows, requested=[]){
     rows.find(row=>row!==first);
   return [first,second];
 }
+
+// Share-class grouping is local to the returned records, including partial lookups.
+export function alternatives(records, primary, filter="all", term=""){
+  const counts={all:0,same:0,different:0,unknown:0};
+  const rows=[];
+  const needle=term.trim().toUpperCase();
+  for (const [index,record] of records.entries()) {
+    if(!primary || record.figi===primary.figi) continue;
+    const relation=!primary.shareClassFIGI || !record.shareClassFIGI ? "unknown" :
+      primary.shareClassFIGI===record.shareClassFIGI ? "same" : "different";
+    counts.all++;
+    counts[relation]++;
+    if(filter!=="all" && relation!==filter)continue;
+    const keys=["name","ticker","exchCode","figi","shareClassFIGI","compositeFIGI","securityType"];
+    if(needle && !keys.some(key=>record[key]?.toUpperCase().includes(needle)))continue;
+    rows.push({record,index,relation});
+  }
+  return {counts,rows};
+}
